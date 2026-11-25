@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import './App.css'
 import Papa from "papaparse";
+import BenfordChart from "./assets/Chart.tsx"
+import sample from './assets/sample.tsx';
 
 
 function firstDigit(cell: string) {
@@ -28,7 +30,7 @@ function firstDigit(cell: string) {
   }
   //[0] funguje jen na string proto to dvakrat prevadim
   return Number(String(n)[0])
-} 
+}
 
 
 function App() {
@@ -37,7 +39,7 @@ function App() {
   const parsed = Papa.parse<string[]>(text, { skipEmptyLines: true }).data
 
   //console.log(parsed);
-  let benfordNumbers = [0,0,0,0,0,0,0,0,0]
+  let benfordNumbers = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 
   let countParsed = 0
 
@@ -47,19 +49,19 @@ function App() {
       for (let secondFor = 0; secondFor < parsed[firstFor].length; secondFor++) {
         let isDigit = firstDigit(parsed[firstFor][secondFor]);
         if (isDigit) {
-          benfordNumbers[isDigit-1]++;
+          benfordNumbers[isDigit - 1]++;
           countParsed++;
         }
-        
+
       }
     }
 
   }
 
-  
+
   //console.log(countParsed);
-  
-  
+
+
 
   return (
     <>
@@ -72,9 +74,10 @@ function App() {
           setText(data.get("text") as string) // potreba string na papaparse
         }}
       >
-        <textarea name="text" />
+        <textarea name="text">{sample}</textarea>
         <button type="submit">Analyzovat</button>
       </form>
+      <BenfordChart counts={benfordNumbers} />
     </>
   )
 }
