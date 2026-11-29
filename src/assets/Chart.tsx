@@ -12,7 +12,6 @@ const BenfordChart = ({ counts }: Props) => {
     digit: i + 1,
     count: count,
     percent: total > 0 ? (count / total) * 100 : 0,
-    benford: Math.log10(1 + 1 / (i + 1)) * 100,
   }))
 
   if (total === 0) {
@@ -45,7 +44,6 @@ const BenfordChart = ({ counts }: Props) => {
           <div key={d.digit} className="percent-cell">
             <span className="digit">{d.digit}</span>
             <span className="value">{d.percent.toFixed(1)} %</span>
-            <span className="expected">Benford {d.benford.toFixed(1)} %</span>
           </div>
         ))}
       </div>

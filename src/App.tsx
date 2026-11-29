@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Papa from "papaparse";
-import BenfordChart from "./assets/Chart.tsx"
+import BenfordChart from "./assets/chart.tsx"
 import sample from './assets/sample.tsx';
 
 
