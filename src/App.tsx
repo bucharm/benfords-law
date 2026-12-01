@@ -7,11 +7,11 @@ import sample from './assets/sample.tsx';
 
 function firstDigit(cell: string) {
   //zbaveni mezer a whitespace a dani tecky misto carky abz to number dal jako cislo a nedal NaN
-  const cleaned = cell.replace(/\s/g, "").replace(",", ".")
+  const cleaned = cell.replace(/\s/g, "").replace(",", ".");
 
   //pokud tam nic neni
   if (cleaned === "") {
-    return null
+    return null;
   }
 
   //musi to byt number nebo prijde string cislo+text
@@ -52,10 +52,8 @@ function App() {
           benfordNumbers[isDigit - 1]++;
           countParsed++;
         }
-
       }
     }
-
   }
 
 
@@ -77,7 +75,7 @@ function App() {
         <textarea name="text">{sample}</textarea>
         <button type="submit">Analyzovat</button>
       </form>
-      <BenfordChart counts={benfordNumbers} />
+      <BenfordChart counts={benfordNumbers}  total={countParsed} />
     </>
   )
 }

@@ -2,12 +2,13 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
 
 type Props = {
   counts: number[] // 9 čísel: počty pro číslice 1–9
+  total: number
 }
 
-const BenfordChart = ({ counts }: Props) => {
-  // celkový počet čísel, kvůli procentům
-  const total = counts.reduce((sum, c) => sum + c, 0)
+const BenfordChart = ({ counts, total }: Props) => {
+  // celkový počet čísel, kvůli tem procentům delam pres total a scitani v forech v hlavnim souboru
 
+  //prevedeni do dat aby
   const data = counts.map((count, i) => ({
     digit: i + 1,
     count: count,
