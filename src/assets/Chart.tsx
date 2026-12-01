@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
 
 type Props = {
-  counts: number[] // 9 čísel: počty pro číslice 1–9
+  counts: number[]
   total: number
 }
 
@@ -33,8 +33,7 @@ const BenfordChart = ({ counts, total }: Props) => {
         <CartesianGrid strokeDasharray="3 3" stroke="#2a2f45" vertical={false} />
         <XAxis dataKey="digit" stroke="#8b93b0" tickLine={false} />
         <YAxis width="auto" stroke="#8b93b0" tickLine={false} axisLine={false} />
-        <Tooltip
-          cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+        <Tooltip cursor={{ fill: 'rgba(255,255,255,0.05)' }}
           contentStyle={{ background: '#1b1f33', border: '1px solid #2a2f45', borderRadius: 8 }}
         />
         <Bar dataKey="count" name="Počet" fill="#6c8cff" radius={[8, 8, 0, 0]} />

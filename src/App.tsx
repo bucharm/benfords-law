@@ -19,17 +19,17 @@ function firstDigit(cell: string) {
 
   //zbavime se textu a 0 ktera zakonu neodpovida
   if (isNaN(num) || num === 0) {
-    return null
+    return null;
   }
 
   // potrebujeme aby to bylo v tavru ze to zacina cislem i kdyz je tam desetina carka a ne jen cele cislo
-  let n = Math.abs(num)
+  let n = Math.abs(num);
   // nasobim 10 do te doby nez je to cislo vetsi nez jedna
   while (n < 1) {
-    n = n * 10
+    n = n * 10;
   }
   //[0] funguje jen na string proto to dvakrat prevadim
-  return Number(String(n)[0])
+  return Number(String(n)[0]);
 }
 
 
@@ -39,9 +39,9 @@ function App() {
   const parsed = Papa.parse<string[]>(text, { skipEmptyLines: true }).data
 
   //console.log(parsed);
-  let benfordNumbers = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  let benfordNumbers = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
-  let countParsed = 0
+  let countParsed = 0;
 
   if (Array.isArray(parsed[0]) && parsed[0].length > 0) {
     //countParsed = parsed[0].length
@@ -68,7 +68,7 @@ function App() {
         onSubmit={(e) => {
           //porad dokola to neloadi
           e.preventDefault()
-          const data = new FormData(e.currentTarget)
+          const data = new FormData(e.currentTarget);
           setText(data.get("text") as string) // potreba string na papaparse
         }}
       >
