@@ -39,23 +39,26 @@ function App() {
   const parsed = Papa.parse<string[]>(text, { skipEmptyLines: true }).data
 
   //console.log(parsed);
-  let benfordNumbers = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  // objekt kde klic je cislice a hodnota kolikrat se objevila
+  const benfordCounts: Record<number, number> = {
+    1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0
+  };
 
   let countParsed = 0;
 
   if (Array.isArray(parsed[0]) && parsed[0].length > 0) {
-    //countParsed = parsed[0].length
-    for (let firstFor = 0; firstFor < parsed.length; firstFor++) {
-      for (let secondFor = 0; secondFor < parsed[firstFor].length; secondFor++) {
-        let isDigit = firstDigit(parsed[firstFor][secondFor]);
-        if (isDigit) {
-          benfordNumbers[isDigit - 1]++;
+    parsed.forEach((row) => {
+      row.forEach((cell) => {
+        const digit = firstDigit(cell);
+        if (digit) {
+          benfordCounts[digit]++;
           countParsed++;
         }
-      }
-    }
+      });
+    });
   }
 
+  const benfordNumbers = Object.values(benfordCounts);
 
   //console.log(countParsed);
 
